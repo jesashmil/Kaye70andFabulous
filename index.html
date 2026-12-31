@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kaye-cation</title>
-<meta name="claude:search" content="A festive landing page for a surprise 70th birthday beach trip, called a Kaye-cation. It opens with a Kaye-cation Airlines logo over a pink and violet sunset and a horizontal boarding pass for a secret trip from Austin to Aruba with an RSVP stub, then a secret mission note, a countdown, a tribute, what seventy means, trip facts, plus tabs for a five-day itinerary with hotel and budget and a pre-flight checklist with checkboxes. Elegant blush, dusty rose, mocha, champagne gold and ivory, like a destination birthday or vacation event website.">
+<title>Flight check-in</title>
+<meta name="claude:search" content="An airport-style check-in kiosk for invited guests. A guest types their name to check in, and a private travel page with tabs, a countdown, an itinerary and a pre-flight checklist opens if they are on the passenger list. Burgundy, cream and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -166,9 +166,35 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 .pay{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .pay b{color:var(--berry)}
 .stay .box{max-width:640px;margin:0 auto}
+#gate{--wine:#6d0423;--deep:#4d0219;--foil:#f0cd7c;--metal:linear-gradient(100deg,#f7e2a3,#c08a2c 28%,#f5dc96 52%,#b57c20 76%,#efd083);min-height:100vh;min-height:100svh;background:linear-gradient(#8a0f35,var(--wine) 45%,var(--deep));padding:clamp(40px,7vh,72px) 16px 0;display:grid;justify-items:center;grid-template-rows:auto 1fr;gap:clamp(20px,4vh,40px);overflow:hidden}
+#gate[hidden],#site[hidden]{display:none}
+.sign{display:flex;align-items:center;gap:16px;background:var(--foil);color:var(--deep);border-radius:12px;padding:12px 26px 12px 20px;font:600 clamp(28px,4vw,38px)/1 Jost,system-ui,sans-serif;position:relative;box-shadow:0 10px 24px rgba(40,0,12,.45)}
+.sign::before,.sign::after{content:"";position:absolute;bottom:100%;width:5px;height:60px;background:#c08a2c;left:22%}.sign::after{left:auto;right:22%}.sign svg{width:52px;fill:var(--deep);transform:rotate(-24deg)}
+.kiosk{width:min(100%,580px);background:var(--metal);border-radius:30px 30px 0 0;padding:14px 14px 0;box-shadow:0 24px 60px rgba(30,0,10,.55);display:grid;justify-items:center;align-content:start}
+.kiosk form{width:100%;background:#fffaf1;color:#47141f;border-radius:20px;padding:clamp(22px,5vw,40px);display:grid;gap:14px}
+.kiosk h1{font:italic 700 clamp(34px,6vw,48px)/1.08 "Playfair Display",Georgia,serif;color:var(--wine);margin:0}
+.kiosk p{margin:0}
+.lab{font-weight:600;font-size:15px}
+#who{width:100%;font:20px Jost,system-ui,sans-serif;color:#47141f;background:#fff;border:2px solid #b58a72;border-radius:12px;padding:11px 14px;min-height:56px}
+#who:focus-visible{outline:3px solid #c08a2c;outline-offset:2px}
+.err{color:#a3122f;font-weight:600}
+.ck{justify-self:start;border:0;cursor:pointer;font:600 17px/1.2 Jost,system-ui,sans-serif;padding:15px 28px;background:var(--wine)}
+.ck:hover{background:#b8124a}
+.slot{width:78%;height:16px;border-radius:9px;background:#2b000d;margin-top:24px;box-shadow:inset 0 3px 5px #000}
+.paper{width:70%;background:#fdf1de;margin-top:-8px;padding:22px 20px 26px;display:grid;gap:8px;text-align:center;box-shadow:0 8px 14px rgba(50,10,10,.35);margin-bottom:26px;border-bottom:3px dashed #c08a2c;color:#47141f}
+.paper b{font:700 20px/1.1 "Playfair Display",Georgia,serif;color:var(--wine)}.pbar{display:block;width:100%;height:28px;fill:var(--deep)}.paper span{font-size:15px}
+.swapname{background:none;border:0;color:inherit;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:10px;opacity:.85}
 </style>
 </head>
 <body>
+<main id="gate"><div class="sign"><svg viewBox="74 1 54 38" aria-hidden="true"><path d="M84 17H98L90 3H97L112 17H122Q130 20 122 23H112L97 37H90L98 23H84L80 29H76L78 20L76 11H80Z"/></svg><span>Check-in</span></div>
+<div class="kiosk"><form id="n" novalidate><h1>Check in for your flight</h1><p id="tip">Type your first and last name to see your travel details. This check-in is just for you, so please don't pass it on.</p>
+<label class="lab" for="who">Passenger name</label><input type="text" id="who" autocomplete="name" maxlength="60" aria-describedby="tip">
+<div id="nerr" class="err" role="alert" hidden>Type your name first.</div>
+<button class="btn ck" type="submit">Check in</button></form>
+<div class="slot"></div><div class="paper" aria-hidden="true"><b>Boarding pass</b><svg class="pbar" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h2v40h-2z"/><path d="M5 0h2v40h-2z"/><path d="M9 0h5v40h-5z"/><path d="M17 0h1.5v40h-1.5z"/><path d="M21.5 0h1.5v40h-1.5z"/><path d="M25.0 0h3v40h-3z"/><path d="M31.0 0h2v40h-2z"/><path d="M34.5 0h5v40h-5z"/><path d="M42.5 0h5v40h-5z"/><path d="M49.5 0h2v40h-2z"/><path d="M53.0 0h2v40h-2z"/><path d="M58.0 0h5v40h-5z"/><path d="M66.0 0h1.5v40h-1.5z"/><path d="M70.5 0h1.5v40h-1.5z"/><path d="M73.5 0h1.5v40h-1.5z"/><path d="M77.0 0h1.5v40h-1.5z"/><path d="M80.5 0h5v40h-5z"/><path d="M88.5 0h5v40h-5z"/><path d="M96.5 0h5v40h-5z"/><path d="M103.5 0h5v40h-5z"/><path d="M110.0 0h3v40h-3z"/><path d="M114.5 0h1.5v40h-1.5z"/><path d="M117.5 0h5v40h-5z"/><path d="M124.0 0h3v40h-3z"/><path d="M130.0 0h5v40h-5z"/><path d="M138.0 0h3v40h-3z"/><path d="M143.0 0h5v40h-5z"/><path d="M151.0 0h3v40h-3z"/><path d="M157.0 0h5v40h-5z"/><path d="M165.0 0h2v40h-2z"/><path d="M169.0 0h1.5v40h-1.5z"/><path d="M172.5 0h2v40h-2z"/><path d="M177.5 0h3v40h-3z"/><path d="M183.5 0h1.5v40h-1.5z"/><path d="M188.0 0h2v40h-2z"/><path d="M193.0 0h3v40h-3z"/><path d="M198.0 0h1.5v40h-1.5z"/><path d="M201.0 0h5v40h-5z"/><path d="M209.0 0h5v40h-5z"/><path d="M215.5 0h3v40h-3z"/><path d="M220.0 0h5v40h-5z"/><path d="M226.5 0h1.5v40h-1.5z"/><path d="M230.0 0h5v40h-5z"/><path d="M237.0 0h1.5v40h-1.5z"/><path d="M240.0 0h1.5v40h-1.5z"/><path d="M243.5 0h3v40h-3z"/><path d="M249.5 0h3v40h-3z"/><path d="M255.5 0h2v40h-2z"/><path d="M259.0 0h3v40h-3z"/><path d="M263.5 0h1.5v40h-1.5z"/><path d="M266.5 0h1.5v40h-1.5z"/><path d="M269.5 0h5v40h-5z"/><path d="M276.5 0h3v40h-3z"/><path d="M281.0 0h1.5v40h-1.5z"/><path d="M284.5 0h3v40h-3z"/><path d="M289.5 0h2v40h-2z"/><path d="M293.5 0h5v40h-5z"/></svg><span>Prints after check-in</span></div></div></main>
+<div id="site" hidden></div>
+<template id="inside">
 
 <div class="top">
 <div class="sky">
@@ -306,10 +332,24 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 
 
 
-<footer class="band"><b>Happy 70th, Kaye</b>70 years of grace. One unforgettable surprise.</footer>
+<footer class="band"><b>Happy 70th, Kaye</b>70 years of grace. One unforgettable surprise.<br><button type="button" class="swapname" id="swapname">Not you? Check in with a different name</button></footer>
 
+</template>
 <script>
 {
+const $=id=>document.getElementById(id);
+/*guests*/const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let r=0;r<150;r++)for(let i=0;i<s.length;i++){const c=s.charCodeAt(i)+r;a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const forms=w=>w.length<5?[w]:[w,...Array.from(w,(_,i)=>w.slice(0,i)+w.slice(i+1))];
+const words=s=>s.normalize('NFD').replace(/[\u0300-\u036f'’.]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+const list=[["10bjzbu1a1d 13srq72ke2z 15exmebpo6e 1m2qd0zepu2 27k9k7opito fi5c1mvj6k ppqj5fqvj0 u0a1slirzk","1a5kjks1yp6 1o3nijyc2nv 1y9qaxoxuqa aljfo05vej ucre37hjjt vjqiug41jk ygg8j7qe7i"],["19ei6ny8bkr 1r6zwoghnp4 1znhvrqcrys gxiqhs4rq7 xa5ka8atv7 yw5dqwwzdx","1fruwbbuqsy 1v816cm0ck5 22n90oiat0i 23ttrvd1okk 25kbqwoorw0 2e2fu8cedw2 ohorpdnszr"],["167msh2tot5 1kc4kyv4mx6 1p2p61qmr4h 245j5xn865s 272xc1hmbfl 7pdb6a12ea ljllwn8j8h r3r00xuyi8","16648h2ceum 1swe1kna3am 1zpxir1f7qz 25hk9pofd2a 2a6hgc828h9 eomox8ulnt q1asy0nbae wytpc5j6z5"],["161g9z5viis 1q0xcqiwv7d 28swjpnd4av 2dfns6h8xnc o49iph0s9g ydqy5m01s5","18x076z56hu 1hfc0m7hn0h 1kzi9s7qt4b 2fxdnflo6w su25sdvrv0"],["1mtuxjeqnpf jh2ndn87aw kuwmkal52m","rdotxkic8e"],["11oxvuen622 14k813pe9k6 16ynduoab6w 1awsxguggh8 1xdbx3aitx5 246n2spvkko 251qmawy4dc 3u1hsvflo1","1visrpmmtxo 1waltbnk5wu 20z4gna93zw 3knbdc1knx 9ozi3tup16 a0gze4b52a doium2xpjf zaxodlh5tv"],["1ch9u2diivr 1phlp7dle9c 1u36t0gb40t 1ziekefae2j asycq33coz vcz7xilgmt","1vathfw3ln1 1w3bf349suj 24rwnahzx3g 24tj1pwslso 7jhcs2vo8p 9djhwvsjq1 az3u5xw5zt"],["1aulvjzdyow 1p1ntgsbbgn 1tyqbvx111l 2fefazlc7lr cba70tgtgs r52zpexzdb wa1cxd3ktj","10v3qgb0ss1 1agf477twto 1e7yusmzy95 1ni3js3s12i 2e10yactid9"],["1uc90jef8nu 2ecw9yfkak1 2fw7pbu1cdr 6weddcbyac dbcf39rwus m7wq41c8be sa009pobzi tm0v7s512f","19krcu0ebch 1j462a9nmfe 1v8yt0b6mzo e1cpifdh1y psvdz1trir"],["13lsohp8yv0 1ew56tlu734 1fmi18q7d01 1tn6kr5tggz 5bmiwwb7e6 g32809ocph h4jez8t0u1 pzmni7uui4","11881ptu1ek 120lsgj4iob 13tzncc30da 14kiefx7evh 16wf3hqyxjg 1isxj10zk4o 271528uf9i9 27kaovng4zd 28tu9xvt077 296dex14x68 68pu5u0avm bj9y5x4i9x chfrkuii38 hsnsdiolbx j6hxolhljg jtk3agnn7p kkn7eei6sw m29fne3jfk mfss112spy mmyvb5e850 q6x46ydgng rgypk8zax4 smg2v4nusr ti5rgir42y tiz5rs2jyu"],["129ltbupiw1 29ylx8g5jcp 2dw9x1wq10h 2v0i4ns206 9mdbpxb264 c456z7yghp uxumjcfo3f","1gup7xdfyc5 1lqwlw4fn7m 1mp9eir4vf9 1u4j32ge1a 2cy3ryo1vqt e7gxu4ytmb hfq4qowz9k"],["1938i87q49e 1d11vf7fe4k 1e2n06wkikn 21ul4ddo36k 28esb9rtzmp fkyijgybzf","1jhc5et0i8k 1o6a74ceylu 1t22cls96es 1wswpi0b8l4 2585e7grs8i 28lzevdnv0k lardbrgd4l"],["15dzkgeqwc 1jf5yvh1so2 1sdgb78hv8a 23yrv66ssj 9yhkjknc0l pzw24l5ewc ta702tie7k","14jkgxjg7nb 1vacyvon3p 2dq25vbjcyb 2e2u172mjfe 2faq03jordl fpfqdb4q2x n5upasgx0q p3qrzycgox"],["136jw1y5lvl 1ixs0yy2emt 1wnz83jr55g 1z0ba022dv6 295fa266mpb g5fvrzy4sh kq0mw0bsw","106p7etlgzv 108w4ghxfn5 1age3kl0fmx 1bwxjpdgcsp 1nozpc7lhqi 1sa7lh8ygic 1tpljncnfhb m2n7ht2xsz skf2jiryel sv7x7xn5je"],["15r639vt771 1uyi5i5iy8h 20gtz000stp plm810c0mk rp6trtaqy9 zox4cw2d2l","1bv14llwpt8 1joo3ti3hdi 1m8xsjadq9p 1yn89xmbvjp 21jrfq20umo 223y10n8s9b 24ky94iejes w6wtlpye21"],["1d5uee2t4vo 1n8fjmxzvis 1uta5kxllrj 20bwcc2gzh4 7qf5357aj3 g09g1cu3nc nz9s0mpc5 w1fe3pkuh0","1g5s1p56j02 1mhcmeoqcq4 299qmdui2d9 4m8unkpbot 5spfbz60jf 8fiectu887 n6r55977r3 orp6mshwdy peqfakw0d7 v39vrcz2n2"]].map(p=>p.map(s=>new Set(s.split(' '))));
+const invited=s=>{const w=words(s);if(!w.length||w.length>6)return false;
+const t=[...w,...w.slice(1).map((x,i)=>w[i]+x)],one=w.filter(x=>!/^(aunt|aunti?e?y?|uncle|cousin|mr|mrs|ms|miss|dr|and)$/.test(x)).length<2;
+const hit=(p,k,x)=>forms(x).some(v=>list[p][k].has(H(p+'fl'[k]+v)));
+return list.some((_,p)=>t.some((x,i)=>hit(p,0,x)&&(one||t.some((y,j)=>j!==i&&hit(p,1,y))||(w.length===2&&t[2]===x))))};
+/*end guests*/
+let started=false;
+function start(){
+
 const tabs=['now-boarding','flight-plan','pre-flight'];
 function show(){const h=location.hash.slice(1);const cur=tabs.includes(h)?h:'now-boarding';
 for(const t of tabs){document.getElementById(t).hidden=t!==cur;document.getElementById('t-'+t).setAttribute('aria-selected',t===cur)}}
@@ -327,6 +367,22 @@ el.innerHTML='<div class="nums">'+[[d,'days'],[h,'hours'],[m,'minutes']].map(([n
 }
 tick();setInterval(tick,30000);
 
+
+}
+function open(w){
+if(!started){$('site').append($('inside').content.cloneNode(true));started=true;start()}
+const y=document.querySelector('.bp dd.you');if(y)y.textContent=w+', you\'re invited!';
+$('gate').hidden=true;$('site').hidden=false;
+try{sessionStorage.setItem('kc-in',w)}catch(e){}
+const sw=$('swapname');if(sw)sw.onclick=()=>{try{sessionStorage.removeItem('kc-in')}catch(e){}$('who').value='';$('site').hidden=true;$('gate').hidden=false;scrollTo(0,0);$('who').focus()};
+}
+$('n').addEventListener('submit',e=>{e.preventDefault();let w=$('who').value.trim().replace(/\s+/g,' ');
+if(!/[a-z]/.test(w)||!/[A-Z]/.test(w))w=w.toLowerCase().replace(/(^|[\s-])[a-z]/g,c=>c.toUpperCase());
+const ok=invited(w);$('nerr').hidden=ok;
+if(!ok){$('nerr').textContent=w?"We couldn't find that name on the passenger list. Try your first and last name. Still stuck? Text the person who sent you this link.":'Type your name first.';$('who').focus();return}
+open(w)});
+let saved='';try{saved=sessionStorage.getItem('kc-in')||''}catch(e){}
+if(saved&&invited(saved))open(saved);
 }
 </script>
 </body>
