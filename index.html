@@ -184,6 +184,27 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 .paper{width:70%;background:#fdf1de;margin-top:-8px;padding:22px 20px 26px;display:grid;gap:8px;text-align:center;box-shadow:0 8px 14px rgba(50,10,10,.35);margin-bottom:26px;border-bottom:3px dashed #c08a2c;color:#47141f}
 .paper b{font:700 20px/1.1 "Playfair Display",Georgia,serif;color:var(--wine)}.pbar{display:block;width:100%;height:28px;fill:var(--deep)}.paper span{font-size:15px}
 .swapname{background:none;border:0;color:inherit;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:10px;opacity:.85}
+.closes{font:600 15px/1.3 Jost,sans-serif;color:#8e1538;background:#fff3dc;border:1.5px dashed #c9a052;border-radius:10px;padding:6px 12px}
+.rules{background:var(--blush)}
+.rules h2{font-family:"Playfair Display",Georgia,serif;color:var(--berry);text-align:center}
+.rl{list-style:none;padding:0;margin:28px auto 0;max-width:980px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.rl li{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.rn{flex:none;width:40px;height:40px;border-radius:50%;background:#a3193f;color:#fff3dc;display:grid;place-items:center;font:700 20px/1 "Playfair Display",serif}
+.rl b{font:600 20px/1.2 "Playfair Display",serif}
+.rl p{margin:6px 0 0;font-size:16px;color:var(--soft)}
+.deps{padding-bottom:0}
+.board{background:#1b1416;border:6px solid #3a2a2c;border-radius:18px;padding:16px;box-shadow:0 18px 40px rgba(30,10,15,.35);color:#f7d774}
+.bhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:4px 6px 12px;border-bottom:2px solid #3a2a2c;font:600 15px/1.2 Jost,sans-serif;color:#f3e6c8}
+.bhead span:first-child{font:700 26px/1 "Playfair Display",serif;color:#f7d774}
+.board table{width:100%;border-collapse:separate;border-spacing:0 8px;font:600 16px/1.3 Jost,sans-serif}
+.board th{text-align:start;font-size:13px;color:#b9a98a;font-weight:500;padding:6px 10px}
+.board td{background:#2a2023;padding:10px 12px;vertical-align:middle;text-transform:uppercase;letter-spacing:.02em}
+.board td:first-child{border-radius:8px 0 0 8px}.board td:last-child{border-radius:0 8px 8px 0}
+.board .dy b{display:block;font-size:20px;color:#f7d774}.board .dy span{font-size:13px;color:#d9c9a5}
+.board .to{color:#fff;white-space:nowrap}
+.board .wh{text-transform:none;letter-spacing:0;color:#f3e6c8;font-weight:500;min-width:220px}
+.board .st{color:#7be38f;white-space:nowrap}.board .st.tba{color:#f7a35c}
+.theme{text-align:center;margin:18px auto 0;font:italic 600 19px/1.3 "Playfair Display",serif;color:var(--berry)}
 </style>
 </head>
 <body>
@@ -227,7 +248,7 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 <div class="secretbar"><b>Top secret!</b><span>We're surprising Kaye at the airport before departure!</span></div>
 <div class="code" aria-hidden="true"></div>
 </div>
-<div class="stub"><b>RSVP</b><span class="by">By January 31, 2027</span><span>Confirm your participation so we can secure flights, accommodations and group plans in a financially responsible way.</span><a class="btn" href="https://claude.ai/artifact/PnNrDTeuQrnzCPghiy94uh">RSVP now</a></div>
+<div class="stub"><b>RSVP</b><span class="by">By January 31, 2027</span><span class="closes" id="closes">Boarding closes January 31</span><span>Confirm your participation so we can secure flights, accommodations and group plans in a financially responsible way.</span><a class="btn" href="https://claude.ai/artifact/PnNrDTeuQrnzCPghiy94uh">RSVP now</a></div>
 </div>
 <ul class="three">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>Please plan to fly out of Austin (AUS) if possible.</span></li>
@@ -245,6 +266,10 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 <h2>Your secret mission</h2>
 <p>On Mother's Day, Sunday, May 9, 2027, Kaye will receive her ticket to Aruba. Little does she know, you're invited too! We'll surprise her at the airport before departure, and we'd love for everyone to fly out of Austin together, if possible.</p>
 <p class="warn">Do not mention this trip to Kaye!</p>
+</div></section>
+<section class="band rules"><div class="wrap">
+<h2>How to keep the secret</h2>
+<ol class="rl"><li><span class="rn">1</span><div><b>No posts, no stories, no tags</b><p>Nothing about Aruba, October or the trip on social media until we're home. That includes "can't wait!" posts.</p></div></li><li><span class="rn">2</span><div><b>Keep it out of chats with Kaye</b><p>No family group chats that include her. If you need to talk trip details, text Ashlee directly.</p></div></li><li><span class="rn">3</span><div><b>Watch your shared screens</b><p>Booking emails, calendar invites and shared accounts can give it away. Keep them where Kaye can't see.</p></div></li><li><span class="rn">4</span><div><b>If Kaye asks about October</b><p>Keep it vague and change the subject: "Oh, I think I've got something going on that week."</p></div></li><li><span class="rn">5</span><div><b>Keep this page to yourself</b><p>Don't forward the link. Every guest has their own check-in.</p></div></li></ol>
 </div></section>
 <section class="band trip" id="trip"><div class="wrap">
 <h2>Your travel details</h2>
@@ -285,6 +310,13 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 <section class="band budget"><div class="wrap two">
 <div class="box money"><small>Expected budget</small><h2>$2,400 – $3,000</h2><p class="per">per person, estimated</p><p>Includes round-trip airfare.</p></div>
 <div class="box note"><small>A note from Ashlee</small><p>Once we have a confirmed number of attendees, I'll update each of you individually and update this page with booking information, the itinerary and the actual cost per person for the trip.</p><p>The plan is to fly out of Austin so we can surprise Kaye at the airport. I understand that flying from your home airport may be cheaper. If it is, we'll just coordinate a way to surprise her throughout the travel.</p><p>I'll also be adding more excursions and events as I plan. This itinerary is a rough draft, tentative and subject to change.</p></div>
+</div></section>
+<section class="band deps"><div class="wrap">
+<div class="board" role="region" aria-label="Departures board">
+<div class="bhead"><span>Departures</span><span>Kaye-cation Airlines · Flight KAYE 70</span></div>
+<div class="scroll"><table><thead><tr><th>Day</th><th>To</th><th>What's on</th><th>Status</th></tr></thead><tbody><tr><td class="dy"><b>THU</b><span>OCT 7</span></td><td class="to">AUS → AUA</td><td class="wh">Kaye's airport surprise · Oranjestad trolley · The Old Man and the Sea</td><td class="st">PLANNED</td></tr><tr><td class="dy"><b>FRI</b><span>OCT 8</span></td><td class="to">ARUBA</td><td class="wh">Ashlee's birthday · De Palm tour · Flying Fishbone · Chogogo bus</td><td class="st">PLANNED</td></tr><tr><td class="dy"><b>SAT</b><span>OCT 9</span></td><td class="to">ARUBA</td><td class="wh">Kaye turns 70 · details coming soon</td><td class="st tba">TBA</td></tr><tr><td class="dy"><b>SUN</b><span>OCT 10</span></td><td class="to">DE PALM ISLAND</td><td class="wh">Beach day for Kaye and her friends</td><td class="st">PLANNED</td></tr><tr><td class="dy"><b>MON</b><span>OCT 11</span></td><td class="to">AUA → HOME</td><td class="wh">Slow breakfast · fly home</td><td class="st">PLANNED</td></tr></tbody></table></div>
+</div>
+<p class="theme">Any theme nights will be added to The Flight Plan later.</p>
 </div></section>
 <section class="band" id="itinerary"><div class="wrap">
 <p style="color:var(--soft);margin:0">Ashlee's birthday on Friday, October 8, and Kaye's 70th on Saturday, October 9.</p>
@@ -341,7 +373,7 @@ const $=id=>document.getElementById(id);
 /*guests*/const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let r=0;r<150;r++)for(let i=0;i<s.length;i++){const c=s.charCodeAt(i)+r;a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const forms=w=>w.length<5?[w]:[w,...Array.from(w,(_,i)=>w.slice(0,i)+w.slice(i+1))];
 const words=s=>s.normalize('NFD').replace(/[\u0300-\u036f'’.]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
-const list=[["10bjzbu1a1d 13srq72ke2z 15exmebpo6e 1m2qd0zepu2 27k9k7opito fi5c1mvj6k ppqj5fqvj0 u0a1slirzk","1a5kjks1yp6 1o3nijyc2nv 1y9qaxoxuqa aljfo05vej ucre37hjjt vjqiug41jk ygg8j7qe7i"],["19ei6ny8bkr 1r6zwoghnp4 1znhvrqcrys gxiqhs4rq7 xa5ka8atv7 yw5dqwwzdx","1fruwbbuqsy 1v816cm0ck5 22n90oiat0i 23ttrvd1okk 25kbqwoorw0 2e2fu8cedw2 ohorpdnszr"],["167msh2tot5 1kc4kyv4mx6 1p2p61qmr4h 245j5xn865s 272xc1hmbfl 7pdb6a12ea ljllwn8j8h r3r00xuyi8","16648h2ceum 1swe1kna3am 1zpxir1f7qz 25hk9pofd2a 2a6hgc828h9 eomox8ulnt q1asy0nbae wytpc5j6z5"],["161g9z5viis 1q0xcqiwv7d 28swjpnd4av 2dfns6h8xnc o49iph0s9g ydqy5m01s5","18x076z56hu 1hfc0m7hn0h 1kzi9s7qt4b 2fxdnflo6w su25sdvrv0"],["1mtuxjeqnpf jh2ndn87aw kuwmkal52m","rdotxkic8e"],["11oxvuen622 14k813pe9k6 16ynduoab6w 1awsxguggh8 1xdbx3aitx5 246n2spvkko 251qmawy4dc 3u1hsvflo1","1visrpmmtxo 1waltbnk5wu 20z4gna93zw 3knbdc1knx 9ozi3tup16 a0gze4b52a doium2xpjf zaxodlh5tv"],["1ch9u2diivr 1phlp7dle9c 1u36t0gb40t 1ziekefae2j asycq33coz vcz7xilgmt","1vathfw3ln1 1w3bf349suj 24rwnahzx3g 24tj1pwslso 7jhcs2vo8p 9djhwvsjq1 az3u5xw5zt"],["1aulvjzdyow 1p1ntgsbbgn 1tyqbvx111l 2fefazlc7lr cba70tgtgs r52zpexzdb wa1cxd3ktj","10v3qgb0ss1 1agf477twto 1e7yusmzy95 1ni3js3s12i 2e10yactid9"],["1uc90jef8nu 2ecw9yfkak1 2fw7pbu1cdr 6weddcbyac dbcf39rwus m7wq41c8be sa009pobzi tm0v7s512f","19krcu0ebch 1j462a9nmfe 1v8yt0b6mzo e1cpifdh1y psvdz1trir"],["13lsohp8yv0 1ew56tlu734 1fmi18q7d01 1tn6kr5tggz 5bmiwwb7e6 g32809ocph h4jez8t0u1 pzmni7uui4","11881ptu1ek 120lsgj4iob 13tzncc30da 14kiefx7evh 16wf3hqyxjg 1isxj10zk4o 271528uf9i9 27kaovng4zd 28tu9xvt077 296dex14x68 68pu5u0avm bj9y5x4i9x chfrkuii38 hsnsdiolbx j6hxolhljg jtk3agnn7p kkn7eei6sw m29fne3jfk mfss112spy mmyvb5e850 q6x46ydgng rgypk8zax4 smg2v4nusr ti5rgir42y tiz5rs2jyu"],["129ltbupiw1 29ylx8g5jcp 2dw9x1wq10h 2v0i4ns206 9mdbpxb264 c456z7yghp uxumjcfo3f","1gup7xdfyc5 1lqwlw4fn7m 1mp9eir4vf9 1u4j32ge1a 2cy3ryo1vqt e7gxu4ytmb hfq4qowz9k"],["1938i87q49e 1d11vf7fe4k 1e2n06wkikn 21ul4ddo36k 28esb9rtzmp fkyijgybzf","1jhc5et0i8k 1o6a74ceylu 1t22cls96es 1wswpi0b8l4 2585e7grs8i 28lzevdnv0k lardbrgd4l"],["15dzkgeqwc 1jf5yvh1so2 1sdgb78hv8a 23yrv66ssj 9yhkjknc0l pzw24l5ewc ta702tie7k","14jkgxjg7nb 1vacyvon3p 2dq25vbjcyb 2e2u172mjfe 2faq03jordl fpfqdb4q2x n5upasgx0q p3qrzycgox"],["136jw1y5lvl 1ixs0yy2emt 1wnz83jr55g 1z0ba022dv6 295fa266mpb g5fvrzy4sh kq0mw0bsw","106p7etlgzv 108w4ghxfn5 1age3kl0fmx 1bwxjpdgcsp 1nozpc7lhqi 1sa7lh8ygic 1tpljncnfhb m2n7ht2xsz skf2jiryel sv7x7xn5je"],["15r639vt771 1uyi5i5iy8h 20gtz000stp plm810c0mk rp6trtaqy9 zox4cw2d2l","1bv14llwpt8 1joo3ti3hdi 1m8xsjadq9p 1yn89xmbvjp 21jrfq20umo 223y10n8s9b 24ky94iejes w6wtlpye21"],["1d5uee2t4vo 1n8fjmxzvis 1uta5kxllrj 20bwcc2gzh4 7qf5357aj3 g09g1cu3nc nz9s0mpc5 w1fe3pkuh0","1g5s1p56j02 1mhcmeoqcq4 299qmdui2d9 4m8unkpbot 5spfbz60jf 8fiectu887 n6r55977r3 orp6mshwdy peqfakw0d7 v39vrcz2n2"]].map(p=>p.map(s=>new Set(s.split(' '))));
+const list=[["1c89i3g6z1s 1fys0yri38b 1zg0u5ulfm2 28hjs1930mo 6bso4zzsj b3fnv80ynw fn2syi9ie1 kcpyutwjcf","11nkpsf47le 12y2rbnbcmq 15azklvbm3s 1d3zods9hbi 1fss8mqyn9v 1g8h3td37s3 1r4gm9ow2jn 1sy48fjx2pw 1ts6fkbiz1q 1z2eaqhoim9 1zp6pkd3v2b 22d0ol3jk23 240rutk9z8o 24pq1wc91y7 24uz30cjk52 2733vkfi2yp 2830t3wvaik 29f0x778z1c 2dhg6xq3oz0 4enjdzew7g 4yjml59gth epmblzkzjr kt1rjxescc owuuf3eo15 u3zihr8oh0"],["17nddrmnob5 1hz45aq37db 1rhs74knrxh","rn6z65r2hv"],["15x25otgp1d 17bzl9mzc0b 1m6h6a5nfny 2c52hqx8orb 3kez0b0ozs 7zs6tiq4oy xgexwotyp8","17xzdchd0fc 1grgk9shkr3 1jtvdxyt04b 1s0xnpy8gq1 8r4otpgv29 gbc2epka9y h41ttr17l2 ljj6oujwsh n6fmp9vvl2 wcidgavpuj"],["11xdf0ev34p 18652t4y9r5 1a30tbwcwmu 1sxqjo3uv4l c2284tucsc wr0u5maweg","1od4dv7uw9l 1sb5ms72f7h 1vkgvmzwd4c 20e7md1gb28 581cw2q887 wagmyo8r04 z2vnetrk4o"],["15rfyq88r75 1w89w24pi1j 1y9hblesgyy 23w65k5wyfd 28b41hsjr64 2exknoqhx3h 335g0cuw7m g5j6t422r9","15e6j5tcfea 1ypyt131cqj 2694k7s9sm8 2a5136o1t4u 2ci5limtzto 47jfse4407 mb22h2fu8g"],["113fal8mf1 1axngq29pzq 1p9tpnvtm5l a801ln5b64 fx9kzc4max xbd0nch51y","1b0fojhc3uh 1gntxgo8j39 1ne8nfydh2q ek99dy9j6n m3tuhmb14q saevlm2g7m sj5odg4wg7"],["1u6vtu8wwl1 1wolkqajv2 2b33h4yd18t 2ee4aaqm14r mq7sazxsbu rmkpc9xgyl","25bv9yfxgsi 5v2intmax8 pjhnr0tsy6 pzz3pacfnn t1uxvg88x1"],["19r7wg1bopo 1d4u48q2aje 1zipu9315r4 2cxowpv5uux haazgp4x3z vlfnlqr3i5","1dfwl5sqf9e 1q0ntzo7aua 29uaf50xjt 7u36u621po a50s5kuu0f h8ukd0cydw xclcw0w5hi zfpcd83m94"],["130nj3mk5mm 1a8wld9ilpf 1bb6kpdqu09 1hf02br3ge1 1lnal3lwhqr 1nxjdogneum 2frzefvz2ck nee7npumj3","18zfjxfv4id 1box8z1gy7f 1pnt2d0gtgw 1q81xxtk9r3 1qgjt051lds 21dvn2ibtxl 2eefg87k66d 2f995fmldwq"],["112ea9rymqv 1e5kmboee27 1ejdpdyqzmq 1f8s5a6k724 bjhnmfd79b n5v1pkriux","16wf3hqyxjg 1isxj10zk4o 271528uf9i9 chfrkuii38 q6x46ydgng smg2v4nusr ti5rgir42y"],["129ltbupiw1 29ylx8g5jcp 2dw9x1wq10h 2v0i4ns206 9mdbpxb264 c456z7yghp uxumjcfo3f","1gup7xdfyc5 1lqwlw4fn7m 1mp9eir4vf9 1u4j32ge1a 2cy3ryo1vqt e7gxu4ytmb hfq4qowz9k"],["16y9kx9842a 19clr6n4026 1a615m22cmk 1gxxxh42o58 1mjiru5j2e2 e1pnf8i846 vyb38drg23","14ix8q0tb14 1jp03wn0ltr 1lfpo9tnc9t 1pypoa3stjm 1sn14db6yc5 1w26jjh5d3w 1ykv7pnhj87 2199lt3fu1n 24rhnonvedo 2eqsc1uob 43fsg3hywc fwzvwz0pg6 kg5zxrclm5 v4vns2qy9v ya5l52w2n2"],["1mqa4o2lzc9 1tbmaxmm2z5 292v30i0fq0 2a2s21nyocv 2garv4cq6ux o1mvwip15b tea7c6khy1 zixnjz58c8","14jkgxjg7nb 1vacyvon3p 2dq25vbjcyb 2e2u172mjfe 2faq03jordl fpfqdb4q2x n5upasgx0q p3qrzycgox"],["1269bpvtdpk 1e5407xtwga 1wq46jwwzy2 2fxq0kprl0a 41e1rdsanv dmo2i7y9lc rbi8l2vy9n","18cj483y645 1vuzjg2k3fk 26tx8lx9mrb 44ekefp4mh a08jth8brt bshsa9tgne qd64culiqg tweef15ym4"],["133be8rjbhw 147f7xj3evn 1df13l17dh 1gqpmwynk1l 1gujt9bude1 1kqnkpukrix 246adjvhtcd pgjbxq5rwf","15ugv09fdm7 1hka9g2hrx8 1na3bcdq7bb 1p6o6zeirh7 1z5nycwtjc5 21s4vm6pa6f fu7yoaqkw1 hwyvjkkkbx o8d2qalobc otl2gospq4"],["13gc1viur0j 19fz7xxxghk 1h487hfeep7 24hv5vmyz0r 2fj83feq8mk gjud1nbm4r rr229g8fbu ugwo7ey5e","1mbbveu0fjk 1sos3wfi70v 1w8oew3dvdm 294ru06t6s8 6fuce61rw7"]].map(p=>p.map(s=>new Set(s.split(' '))));
 const invited=s=>{const w=words(s);if(!w.length||w.length>6)return false;
 const t=[...w,...w.slice(1).map((x,i)=>w[i]+x)],one=w.filter(x=>!/^(aunt|aunti?e?y?|uncle|cousin|mr|mrs|ms|miss|dr|and)$/.test(x)).length<2;
 const hit=(p,k,x)=>forms(x).some(v=>list[p][k].has(H(p+'fl'[k]+v)));
@@ -357,6 +389,7 @@ show();addEventListener('hashchange',()=>{show();scrollTo(0,document.querySelect
 for(const c of document.querySelectorAll('.check input')){
 try{c.checked=localStorage.getItem('kc-'+c.id)==='1'}catch(e){}
 c.addEventListener('change',()=>{try{localStorage.setItem('kc-'+c.id,c.checked?'1':'0')}catch(e){}})}
+{const c=document.getElementById('closes');if(c){const t=new Date();const n=Math.round((new Date(2027,0,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);c.textContent=n>1?`Boarding closes in ${n} days`:n===1?'Boarding closes tomorrow':n===0?'Last call: boarding closes today':'Boarding has closed';}}
 const el=document.getElementById('count');
 const target=new Date(2027,9,9);
 function tick(){
@@ -372,15 +405,20 @@ tick();setInterval(tick,30000);
 function open(w){
 if(!started){$('site').append($('inside').content.cloneNode(true));started=true;start()}
 const y=document.querySelector('.bp dd.you');if(y)y.textContent=w+', you\'re invited!';
+const R='https://claude.ai/artifact/PnNrDTeuQrnzCPghiy94uh';
+const tag='#guest-'+w.normalize('NFD').replace(/[^A-Za-z \-]/g,'').trim().replace(/-/g,'--').replace(/ +/g,'-');
+for(const a of document.querySelectorAll('a[href^="'+R+'"]'))a.href=R+tag;
 $('gate').hidden=true;$('site').hidden=false;
 try{sessionStorage.setItem('kc-in',w)}catch(e){}
 const sw=$('swapname');if(sw)sw.onclick=()=>{try{sessionStorage.removeItem('kc-in')}catch(e){}$('who').value='';$('site').hidden=true;$('gate').hidden=false;scrollTo(0,0);$('who').focus()};
 }
+const CANON={'189p05834t1':'UmFjaGVsIE1jR2VlIEJlY2s=','1c16lcki2vh':'UmFjaGVsIE1jR2VlIEJlY2s='};
+const canon=w=>{const x=words(w);for(const y of x.slice(1)){const c=CANON[H('c'+x[0]+y)];if(c)return atob(c)}return w};
 $('n').addEventListener('submit',e=>{e.preventDefault();let w=$('who').value.trim().replace(/\s+/g,' ');
 if(!/[a-z]/.test(w)||!/[A-Z]/.test(w))w=w.toLowerCase().replace(/(^|[\s-])[a-z]/g,c=>c.toUpperCase());
 const ok=invited(w);$('nerr').hidden=ok;
 if(!ok){$('nerr').textContent=w?"We couldn't find that name on the passenger list. Try your first and last name. Still stuck? Text the person who sent you this link.":'Type your name first.';$('who').focus();return}
-open(w)});
+open(canon(w))});
 let saved='';try{saved=sessionStorage.getItem('kc-in')||''}catch(e){}
 if(saved&&invited(saved))open(saved);
 }
