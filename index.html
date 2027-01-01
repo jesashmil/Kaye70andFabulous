@@ -205,6 +205,24 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 .board .wh{text-transform:none;letter-spacing:0;color:#f3e6c8;font-weight:500;min-width:220px}
 .board .st{color:#7be38f;white-space:nowrap}.board .st.tba{color:#f7a35c}
 .theme{text-align:center;margin:18px auto 0;font:italic 600 19px/1.3 "Playfair Display",serif;color:var(--berry)}
+.rsvp{background:linear-gradient(#7d1d45,#5a1530)}
+#r-f,.rout{max-width:720px;margin:0 auto;background:#fffaf1;color:#47141f;border:3px solid #d4b26a;border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:22px;box-shadow:0 14px 34px rgba(60,0,20,.4)}
+.rsvp h2{font:italic 700 clamp(30px,4.5vw,44px)/1.1 "Playfair Display",Georgia,serif;color:#8e1538;overflow-wrap:anywhere;margin:0}
+.rintro{display:grid;gap:12px;justify-items:start}.rintro p{margin:0}
+.rdue{background:#8e1538;color:#fff;border-radius:10px;padding:8px 16px;font:700 18px/1.25 "Playfair Display",Georgia,serif}
+.rsvp fieldset{border:0;margin:0;padding:0}.rsvp legend{font-weight:600;padding:0;margin-bottom:8px}
+.rsvp input[type=text],.rsvp textarea{width:100%;font:16px/1.4 Jost,system-ui,sans-serif;color:#47141f;background:#fff;border:2px solid #b58a72;border-radius:12px;padding:11px 14px;min-height:48px}
+.rsvp .pick{display:flex;flex-wrap:wrap;gap:8px}.rsvp .pick label{position:relative;cursor:pointer}
+.rsvp .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.rsvp .pick span{display:block;padding:11px 18px;border:2px solid #b58a72;border-radius:99px;background:#fff}
+.rsvp .pick input:checked+span{background:#8e1538;border-color:#8e1538;color:#fff}.rsvp .pick input:focus-visible+span{outline:3px solid #c08a2c;outline-offset:2px}
+.oath{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.oath input{width:26px;height:26px;flex:none;margin:0;accent-color:#8e1538}
+.rmore{display:grid;gap:22px}
+.rbtn{border:0;cursor:pointer;font:600 17px/1.2 Jost,system-ui,sans-serif;justify-self:start}
+.rquiet{background:none;color:#47141f;border:0;box-shadow:inset 0 0 0 2px currentColor;cursor:pointer;font:600 17px/1.2 Jost,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px}
+.rrow{display:flex;flex-wrap:wrap;gap:12px}
+#r-said{font-weight:600;color:#8e1538}
+.rsvp :focus-visible{outline:3px solid #c08a2c;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -248,7 +266,7 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 <div class="secretbar"><b>Top secret!</b><span>We're surprising Kaye at the airport before departure!</span></div>
 <div class="code" aria-hidden="true"></div>
 </div>
-<div class="stub"><b>RSVP</b><span class="by">By January 31, 2027</span><span class="closes" id="closes">Boarding closes January 31</span><span>Confirm your participation so we can secure flights, accommodations and group plans in a financially responsible way.</span><a class="btn" href="https://claude.ai/artifact/PnNrDTeuQrnzCPghiy94uh">RSVP now</a></div>
+<div class="stub"><b>RSVP</b><span class="by">By January 31, 2027</span><span class="closes" id="closes">Boarding closes January 31</span><span>Confirm your participation so we can secure flights, accommodations and group plans in a financially responsible way.</span><a class="btn" href="#rsvp">RSVP now</a></div>
 </div>
 <ul class="three">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>Please plan to fly out of Austin (AUS) if possible.</span></li>
@@ -257,6 +275,28 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 </ul>
 </div>
 </header>
+<section class="band rsvp" id="rsvp"><div class="wrap">
+<form id="r-f" novalidate>
+<div class="rintro"><h2 id="r-hi">Will you be on board?</h2><div class="rdue">RSVP by January 31, 2027</div><p>Fill this out, then send your reply to Ashlee by text. Your RSVP counts once Ashlee gets it.</p></div>
+<div><label class="lab" for="r-who">Your name</label><input type="text" id="r-who" autocomplete="name" maxlength="60" required></div>
+<fieldset><legend id="r-ask">Are you coming?</legend><div class="pick"><label><input type="radio" name="r-in" id="r-in-yes" value="yes"><span>Count me in</span></label><label><input type="radio" name="r-in" id="r-in-maybe" value="maybe"><span>Hoping to</span></label><label><input type="radio" name="r-in" id="r-in-no" value="no"><span>Sadly, no</span></label></div></fieldset>
+<fieldset id="r-tee" hidden><legend>What's your T-shirt size?</legend><div class="pick"><label><input type="radio" name="r-size" id="r-size-xs" value="XS"><span>XS</span></label><label><input type="radio" name="r-size" id="r-size-s" value="S"><span>S</span></label><label><input type="radio" name="r-size" id="r-size-m" value="M"><span>M</span></label><label><input type="radio" name="r-size" id="r-size-l" value="L"><span>L</span></label><label><input type="radio" name="r-size" id="r-size-xl" value="XL"><span>XL</span></label><label><input type="radio" name="r-size" id="r-size-2xl" value="2XL"><span>2XL</span></label><label><input type="radio" name="r-size" id="r-size-3xl" value="3XL"><span>3XL</span></label><label><input type="radio" name="r-size" id="r-size-4xl" value="4XL"><span>4XL</span></label></div></fieldset>
+<div id="r-more" class="rmore">
+<fieldset><legend>Will you be flying out of Austin or somewhere else?</legend><div class="pick"><label><input type="radio" name="r-fly" id="r-fly-yes" value="yes"><span>Austin</span></label><label><input type="radio" name="r-fly" id="r-fly-no" value="no"><span>Somewhere else</span></label><label><input type="radio" name="r-fly" id="r-fly-tbd" value="tbd"><span>Not sure yet</span></label></div></fieldset>
+<div id="r-city" hidden><label class="lab" for="r-from">Which airport or city?</label><input type="text" id="r-from"></div></div>
+<div><label class="lab" for="r-msg">Anything else Ashlee should know? (optional)</label><textarea id="r-msg" rows="2"></textarea></div>
+<label class="oath" for="r-pledge"><input type="checkbox" id="r-pledge"><span>I promise to keep this a secret from Kaye.</span></label>
+<div id="r-err" class="err" role="alert" hidden></div>
+<button class="btn rbtn" type="submit">Write my reply</button>
+</form>
+<div id="r-out" class="rout" hidden>
+<h2 id="r-ty"></h2><label class="lab" for="r-reply">Your reply is ready. Send it to Ashlee by text by January 31, 2027:</label>
+<textarea id="r-reply" rows="7" readonly></textarea>
+<div class="rrow"><a class="btn rbtn" id="r-sms" href="sms:">Open my texting app</a><button class="btn rbtn" id="r-copy" type="button">Copy my reply</button><button class="btn rquiet" id="r-edit" type="button">Change my answers</button></div>
+<div id="r-said" role="status"></div>
+</div>
+</div></section>
+
 
 <section class="band ppt"><div class="wrap">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h11a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm-3 11v1.5h6V17z"/></svg>
@@ -318,16 +358,6 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 </div>
 <p class="theme">Any theme nights will be added to The Flight Plan later.</p>
 </div></section>
-<section class="band" id="itinerary"><div class="wrap">
-<p style="color:var(--soft);margin:0">Ashlee's birthday on Friday, October 8, and Kaye's 70th on Saturday, October 9.</p>
-<ol class="days">
-<li><div class="d">Thu, Oct 7</div><div class="n">1</div><h3>Surprise and arrival</h3><ul><li>Kaye's surprise at the Austin airport</li><li>Fly to Aruba and check in at the resort</li><li>Ride the free Oranjestad trolley downtown</li><li>Dinner at The Old Man and the Sea in Savaneta</li></ul><div class="state">Planned · to be booked</div></li>
-<li class="star"><div class="d">Fri, Oct 8</div><div class="n">2</div><h3>Ashlee's birthday</h3><ul><li>De Palm tour of the island by day</li><li>Birthday dinner at Flying Fishbone in Savaneta, at the water's edge</li><li>Chogogo bus after dinner</li></ul><div class="state">Planned · to be booked</div></li>
-<li class="kaye"><div class="d">Sat, Oct 9</div><div class="n">3</div><h3>Kaye turns 70</h3><ul><li>Her birthday celebration</li><li>Details coming soon</li></ul><div class="state">Being planned</div></li>
-<li><div class="d">Sun, Oct 10</div><div class="n">4</div><h3>Beach day with her friends</h3><ul><li>All-inclusive beach day on De Palm Island for Kaye and her friends</li></ul><div class="state">Planned</div></li>
-<li><div class="d">Mon, Oct 11</div><div class="n">5</div><h3>Farewell</h3><ul><li>Slow breakfast together</li><li>Fly home</li></ul><div class="state">Sample plan</div></li>
-</ol>
-</div></section>
 <section class="band stay"><div class="wrap">
 <div class="box"><small>Where we're staying</small><h2>Hotel information</h2><p class="soon">Coming soon</p><p>Hotel name, address and room details will be posted here once they're booked.</p></div>
 </div></section>
@@ -338,7 +368,7 @@ nav .tabs a[aria-selected=true]{background:#a3193f;color:#fff}
 <section class="band"><div class="wrap">
 <ol class="check">
 <li class="must"><input type="checkbox" id="c-trip"><label for="c-trip"><b>EVERYONE: complete Aruba's online entry card</b><span>Every traveler must fill it out online before flying. For our October 2027 trip it's called TRIP Aruba, which replaces the old ED Card on January 1, 2027. <a href="https://www.trip.aw">Complete it at trip.aw</a>.</span></label></li>
-<li><input type="checkbox" id="c-rsvp"><label for="c-rsvp"><b>RSVP by January 31, 2027</b><span>So flights, rooms and group plans can be booked. <a href="https://claude.ai/artifact/PnNrDTeuQrnzCPghiy94uh">RSVP here</a>.</span></label></li>
+<li><input type="checkbox" id="c-rsvp"><label for="c-rsvp"><b>RSVP by January 31, 2027</b><span>So flights, rooms and group plans can be booked. <a href="#rsvp">RSVP here</a>.</span></label></li>
 <li class="must"><input type="checkbox" id="c-passport"><label for="c-passport"><b>Bring a passport book, not a passport card</b><span>The passport card will not work for flights to Aruba. Check your passport book's expiration date now, since renewals can take weeks.</span></label></li>
 <li><input type="checkbox" id="c-flight"><label for="c-flight"><b>Fly out of Austin (AUS) if you can</b><span>If another airport is cheaper for you, that's okay. Let Ashlee know so the surprise can be coordinated. Either way, hold off on booking until the group flight details are shared.</span></label></li>
 <li><input type="checkbox" id="c-fee"><label for="c-fee"><b>Read up on the sustainability fee</b><span>Aruba charges visitors a sustainability fee. <a href="https://www.visitaruba.com/traveling-to-aruba/entry-requirements-and-visas/sustainability-fee">See the details</a>.</span></label></li>
@@ -373,7 +403,7 @@ const $=id=>document.getElementById(id);
 /*guests*/const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let r=0;r<150;r++)for(let i=0;i<s.length;i++){const c=s.charCodeAt(i)+r;a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const forms=w=>w.length<5?[w]:[w,...Array.from(w,(_,i)=>w.slice(0,i)+w.slice(i+1))];
 const words=s=>s.normalize('NFD').replace(/[\u0300-\u036f'’.]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
-const list=[["1c89i3g6z1s 1fys0yri38b 1zg0u5ulfm2 28hjs1930mo 6bso4zzsj b3fnv80ynw fn2syi9ie1 kcpyutwjcf","11nkpsf47le 12y2rbnbcmq 15azklvbm3s 1d3zods9hbi 1fss8mqyn9v 1g8h3td37s3 1r4gm9ow2jn 1sy48fjx2pw 1ts6fkbiz1q 1z2eaqhoim9 1zp6pkd3v2b 22d0ol3jk23 240rutk9z8o 24pq1wc91y7 24uz30cjk52 2733vkfi2yp 2830t3wvaik 29f0x778z1c 2dhg6xq3oz0 4enjdzew7g 4yjml59gth epmblzkzjr kt1rjxescc owuuf3eo15 u3zihr8oh0"],["17nddrmnob5 1hz45aq37db 1rhs74knrxh","rn6z65r2hv"],["15x25otgp1d 17bzl9mzc0b 1m6h6a5nfny 2c52hqx8orb 3kez0b0ozs 7zs6tiq4oy xgexwotyp8","17xzdchd0fc 1grgk9shkr3 1jtvdxyt04b 1s0xnpy8gq1 8r4otpgv29 gbc2epka9y h41ttr17l2 ljj6oujwsh n6fmp9vvl2 wcidgavpuj"],["11xdf0ev34p 18652t4y9r5 1a30tbwcwmu 1sxqjo3uv4l c2284tucsc wr0u5maweg","1od4dv7uw9l 1sb5ms72f7h 1vkgvmzwd4c 20e7md1gb28 581cw2q887 wagmyo8r04 z2vnetrk4o"],["15rfyq88r75 1w89w24pi1j 1y9hblesgyy 23w65k5wyfd 28b41hsjr64 2exknoqhx3h 335g0cuw7m g5j6t422r9","15e6j5tcfea 1ypyt131cqj 2694k7s9sm8 2a5136o1t4u 2ci5limtzto 47jfse4407 mb22h2fu8g"],["113fal8mf1 1axngq29pzq 1p9tpnvtm5l a801ln5b64 fx9kzc4max xbd0nch51y","1b0fojhc3uh 1gntxgo8j39 1ne8nfydh2q ek99dy9j6n m3tuhmb14q saevlm2g7m sj5odg4wg7"],["1u6vtu8wwl1 1wolkqajv2 2b33h4yd18t 2ee4aaqm14r mq7sazxsbu rmkpc9xgyl","25bv9yfxgsi 5v2intmax8 pjhnr0tsy6 pzz3pacfnn t1uxvg88x1"],["19r7wg1bopo 1d4u48q2aje 1zipu9315r4 2cxowpv5uux haazgp4x3z vlfnlqr3i5","1dfwl5sqf9e 1q0ntzo7aua 29uaf50xjt 7u36u621po a50s5kuu0f h8ukd0cydw xclcw0w5hi zfpcd83m94"],["130nj3mk5mm 1a8wld9ilpf 1bb6kpdqu09 1hf02br3ge1 1lnal3lwhqr 1nxjdogneum 2frzefvz2ck nee7npumj3","18zfjxfv4id 1box8z1gy7f 1pnt2d0gtgw 1q81xxtk9r3 1qgjt051lds 21dvn2ibtxl 2eefg87k66d 2f995fmldwq"],["112ea9rymqv 1e5kmboee27 1ejdpdyqzmq 1f8s5a6k724 bjhnmfd79b n5v1pkriux","16wf3hqyxjg 1isxj10zk4o 271528uf9i9 chfrkuii38 q6x46ydgng smg2v4nusr ti5rgir42y"],["129ltbupiw1 29ylx8g5jcp 2dw9x1wq10h 2v0i4ns206 9mdbpxb264 c456z7yghp uxumjcfo3f","1gup7xdfyc5 1lqwlw4fn7m 1mp9eir4vf9 1u4j32ge1a 2cy3ryo1vqt e7gxu4ytmb hfq4qowz9k"],["16y9kx9842a 19clr6n4026 1a615m22cmk 1gxxxh42o58 1mjiru5j2e2 e1pnf8i846 vyb38drg23","14ix8q0tb14 1jp03wn0ltr 1lfpo9tnc9t 1pypoa3stjm 1sn14db6yc5 1w26jjh5d3w 1ykv7pnhj87 2199lt3fu1n 24rhnonvedo 2eqsc1uob 43fsg3hywc fwzvwz0pg6 kg5zxrclm5 v4vns2qy9v ya5l52w2n2"],["1mqa4o2lzc9 1tbmaxmm2z5 292v30i0fq0 2a2s21nyocv 2garv4cq6ux o1mvwip15b tea7c6khy1 zixnjz58c8","14jkgxjg7nb 1vacyvon3p 2dq25vbjcyb 2e2u172mjfe 2faq03jordl fpfqdb4q2x n5upasgx0q p3qrzycgox"],["1269bpvtdpk 1e5407xtwga 1wq46jwwzy2 2fxq0kprl0a 41e1rdsanv dmo2i7y9lc rbi8l2vy9n","18cj483y645 1vuzjg2k3fk 26tx8lx9mrb 44ekefp4mh a08jth8brt bshsa9tgne qd64culiqg tweef15ym4"],["133be8rjbhw 147f7xj3evn 1df13l17dh 1gqpmwynk1l 1gujt9bude1 1kqnkpukrix 246adjvhtcd pgjbxq5rwf","15ugv09fdm7 1hka9g2hrx8 1na3bcdq7bb 1p6o6zeirh7 1z5nycwtjc5 21s4vm6pa6f fu7yoaqkw1 hwyvjkkkbx o8d2qalobc otl2gospq4"],["13gc1viur0j 19fz7xxxghk 1h487hfeep7 24hv5vmyz0r 2fj83feq8mk gjud1nbm4r rr229g8fbu ugwo7ey5e","1mbbveu0fjk 1sos3wfi70v 1w8oew3dvdm 294ru06t6s8 6fuce61rw7"]].map(p=>p.map(s=>new Set(s.split(' '))));
+const list=[["15pxzpcumbp 1dnpv43m6m9 23h7tg75yp 27rtlul614a 2dmx35pl7hb 4owdnwvs1e f076op96dv wps1rfqkku","1gxtpl8bt5s 1ji2amrcd11 1mekin8v9it 1unag40b9jp 237gxcs7r5j"],["1xxgfvo6ld 20u6r4l96uf 26mvnk8ewgv 26vcrofzurr 2e65xol4a3j 83nvm0l14b q3ffg7uxsu tbh94d7xt1","1oj5tr7k1lp 1rqdzx978m8 1ss31mfh5u1 27u0iaau3nh 2d74ankk427 o9c1tq9vg6 uiv55xh5xw"],["12rnd2py9qo 15bkrnahrdf 27moi1fnfto 291ue5csfi3 2d9qcnfg35l igbbptjynt kit3ndjrn6 n21sjhp9bt","1400r22uz8i 1b4fxpbyjtd 1covnog7r00 1f762r9g5ub 1i1ylaus00w 1l98b23zv4a 1ln2lrso25w 1qiiaq6nlqa 1qlh001i1xq 1rttz84rw4o 1s14yt5vo7w 1srtm9uqor3 1y2ynwuw4sk 2523uzyqerb 28aj9oc7v5a 2dh353vye9 2dk3mp2z19t 7nc1ae1f1z balrhar752 g90ozxvkmn mybz6a2fv4 o8jmw1uow7 pnr3ss4218 q87cqfuclg ukih71ls7r"],["2bqf58y3ra0 2fc3rwdebgs e30od5lmln","22f327zumse"],["1ajingoyjx7 1pxd6h9pfnx 1z5zv6c1na8 1zvtiilmvr2 3z59tfqviy 524vete3v0 pgno2j3ait","1liec1ctp03 1u2vgvkpvqf 2d7db63uxpa b1dkrfrxye h0082t0rs2 odwnz2t2kd r2dm7xm994"],["1bz4c6f9m8j 1dizmltulnu 1gypd4tn77f 1mrexbto04r vprb1iq5yb w5c0rn8d29","151bvvaevt8 164ue95tyl6 18ways0fqju 1r31vjtgcgh 2b9qctzeaea 450jbn3jad bjxygb0s69 usb8nqszu8 zmz3j0vp3v"],["1ch9u2diivr 1phlp7dle9c 1u36t0gb40t 1ziekefae2j asycq33coz vcz7xilgmt","1vathfw3ln1 1w3bf349suj 24rwnahzx3g 24tj1pwslso 7jhcs2vo8p 9djhwvsjq1 az3u5xw5zt"],["3iabsbum9e 4j34ny746o cik7e7gpn2 iypbr7g8nc qmpy6n9l42 ziofphlpcf","1jutqzi0w1p 238l4q413dw 23tykq6dvlj 5pto6zwgjp 5qgbbbi99k"],["133ajqj8zbx 16o8uh483my 1o2ayuz44bg nyp5g6fdz6 r469y17ycd r7kgj0cf67 xbjvf63vv5","10puegro8ov 12au811d7va 15yh3dc8mix 1fyqwd1c0na 68glsnrk4c cvpldi0ane"],["1kacbwkrba9 1msp06i8pxe 1r660r28stz 1v5jqgjov3x 248lritnb52 29z81ilr4ic 2c2nzdqk9uq ckop42jm8 kf3vr1qe0q","11v1mabj1l4 1nqopfzvzmm 1szdsvg7a6w 29fh72ehnhz rolkaiznja y9jmpkgxma"],["14arhefexyb 1ttqbe3v9qp 1vci2c0ph5g 20ge03md5eb 5x68krdbm5 des4iljys7","1ewchc0t5r8 1rqs23fmdua 1xkfnx514wc 1xl4wgncr8s 26enpcninbp 2cssg6wpru1 dbt88cmemi"],["19npzqpw8wq 1yowb64hm9a 22pufy4nci5 2bm7191wy3g 4bdh56r9sl be9mf8piou i61xuzk28b kdrlsa2q5v","10vxr27oxvc 14bn02w2idy 29lkx9kzqlc 5yejjetvc9 ijkienb6g1 izhgwi3kaf r51j2fkuat xjiqrks31n"],["1bfsvpkm1k5 1r7lfcapijy 2ggwha9n7ro 9pq7bkgn7z a996zcqtun igde9fs8c0","13hfqrgyqqp 14o2p72a2fu 19vrz48pbkm 1n5dz52e0tg 1reds211swu 1uokwvcfogu 264kyg4oywx"],["1a2lkdx2jct 1d14k1uwsh6 1nk12su9mio 1thmrb88uns 1z1k9v4l6li f66ac71qvk qz4gxtv18a ug7rgki8kl","13mxp8s7a72 161cwr89a4m 16at2o67ebw 16chu2iilo6 1n302gv61ne 28m3geh5pei 5dmc9dqq2m nx3kpb6u4h qjxksbirn8 qqfmxdyesx"],["15r639vt771 1uyi5i5iy8h 20gtz000stp plm810c0mk rp6trtaqy9 zox4cw2d2l","1bv14llwpt8 1joo3ti3hdi 1m8xsjadq9p 1yn89xmbvjp 21jrfq20umo 223y10n8s9b 24ky94iejes w6wtlpye21"],["12en49i3dft 13yqb7lciqc 15kynfaf5zd 199i5fnszcl 1v8rij61c5i 22f0gc86yy7 89kovjl9qp","1pgd78egeju 1sp7kysp41i 1xy1o156psl 207khe863qr 23zcedpji4j 24jdwp5p44f gnoua37oul o9ovqqqdlt"],["10h19ypgqm2 1aese6vfkj6 1nuu6g1dv4d 27e7uniwa8y 28u79lmh38y 4mipwoqlgm e8bl63cjjl ucljz4r90x","11as8zydigp 1bn1qe1x354 1ku6pzzfexl 1pqlhkwceed 23ndxyrcw69 45nkk1tsym lysche8zq8"],["elzz7lfzp","11ucjorjckh 12yu88jnrh1 1c5pwb6kxjf 1g990gtx226 1hr147zs8w1 1lbswk0odwq 1ld0tkb3h2i 1p40ciysbnj 1qg8xprz6oh 23lqtydhc8v 25xgsi4ir8u 27objcfk15j 361v2utbsj 5ecvode09c 6lzbgxrd90 79b8uvsdqz 7r2kna2j92 blxz6ce3p4 czc7ahlycg ltjth1ifb5 t4r5sbl0uy tf8iqrpnyd ui8vi2z3iy x8r7euh1zl x9tivnw6uy"],["1aajmwhoeq8 1h5murjlee2 1la5fz8i9z6 2l9cfgzjpd gaf9bd2p05 mowezqjuwc p7ilv9rqlj","11b7mf70v4o 11y71w4vdaj 1g51qvo0i5x 1hxp7k654lh 1n70r6tdqm8 1ol6mx2mueh 1w0avy77kdj cqtw4b2bd7 oiv49eaatq xnix8cvs6w"],["2bnal1yesa4 4izhf5yghi b1vd026pba fk4rseqalo hfnpi4x4c1 maoehnj23s nhwc87pq4a sifct62je6","1omgw3lo79q 2alsby22gvb 2d284vcn3og 2dip46j8qp 2fnxo480qrs 5bpwhv10zl mgcestapln worr1dbdl6"],["11ovssp8wde 1g7qzjtxq02 1nefy6zn0zm 1zgmwkjgtuq 4hg8yphble a2vissp6of iq31nsfnsa","118bwh9jrmr 1kr6z8shn92 1o9uobkal3b 1vym25gyy7g 1xuc0xvoyf6 20hmnv0s9oo 26spcfjsx3x 2d06plytcmi 7icwthtyys bty6v8zj97 c09okes9ru cdenubc8ln iqtnglzpa1 j6hj3feco3 utkuhqt47f"]].map(p=>p.map(s=>new Set(s.split(' '))));
 const invited=s=>{const w=words(s);if(!w.length||w.length>6)return false;
 const t=[...w,...w.slice(1).map((x,i)=>w[i]+x)],one=w.filter(x=>!/^(aunt|aunti?e?y?|uncle|cousin|mr|mrs|ms|miss|dr|and)$/.test(x)).length<2;
 const hit=(p,k,x)=>forms(x).some(v=>list[p][k].has(H(p+'fl'[k]+v)));
@@ -383,13 +413,33 @@ let started=false;
 function start(){
 
 const tabs=['now-boarding','flight-plan','pre-flight'];
-function show(){const h=location.hash.slice(1);const cur=tabs.includes(h)?h:'now-boarding';
+function show(){const h=location.hash.slice(1);const cur=tabs.includes(h)?h:'now-boarding';if(h==='rsvp')setTimeout(()=>document.getElementById('rsvp').scrollIntoView(),0);
 for(const t of tabs){document.getElementById(t).hidden=t!==cur;document.getElementById('t-'+t).setAttribute('aria-selected',t===cur)}}
-show();addEventListener('hashchange',()=>{show();scrollTo(0,document.querySelector('main').offsetTop-60)});
+show();addEventListener('hashchange',()=>{show();if(location.hash!=='#rsvp')scrollTo(0,document.querySelector('#site main').offsetTop-60)});
 for(const c of document.querySelectorAll('.check input')){
 try{c.checked=localStorage.getItem('kc-'+c.id)==='1'}catch(e){}
 c.addEventListener('change',()=>{try{localStorage.setItem('kc-'+c.id,c.checked?'1':'0')}catch(e){}})}
 {const c=document.getElementById('closes');if(c){const t=new Date();const n=Math.round((new Date(2027,0,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);c.textContent=n>1?`Boarding closes in ${n} days`:n===1?'Boarding closes tomorrow':n===0?'Last call: boarding closes today':'Boarding has closed';}}
+{const $r=i=>document.getElementById(i),val=n=>document.querySelector(`[name=r-${n}]:checked`)?.value;
+const tidy=x=>{x=x.trim().replace(/\s+/g,' ');return/[a-z]/.test(x)&&/[A-Z]/.test(x)?x:x.toLowerCase().replace(/(^|[\s-])[a-z]/g,c=>c.toUpperCase())};
+const greet=()=>{const w=tidy($r('r-who').value),ok=w&&invited(w);$r('r-hi').textContent=ok?'Welcome aboard, '+w+'!':'Will you be on board?';$r('r-ask').textContent=ok?w+', are you coming?':'Are you coming?'};
+const show=id=>['r-f','r-out'].forEach(i=>$r(i).hidden=i!==id);
+const sync=()=>{$r('r-tee').hidden=val('in')!=='yes';$r('r-more').style.display=val('in')==='no'?'none':'grid';$r('r-city').hidden=val('fly')!=='no'};
+$r('r-f').addEventListener('change',sync);sync();$r('r-who').addEventListener('change',greet);
+window.kcSetName=w=>{if($r('r-who').value!==w){$r('r-f').reset();sync();show('r-f')}$r('r-who').value=w;greet()};
+$r('r-f').addEventListener('submit',e=>{e.preventDefault();
+const who=tidy($r('r-who').value);greet();const a=val('in'),fly=val('fly'),t=i=>$r(i).value.trim();
+const bad=!who?['Type your name first.','r-who']:!invited(who)?["We couldn't find that name on the passenger list. Try your first and last name, or text Ashlee.",'r-who']:!a?["Pick whether you're coming.",'r-in-yes']:a==='yes'&&!val('size')?['Pick your T-shirt size.','r-size-xs']:a!=='no'&&!fly?["Pick where you'll fly from. Not sure yet is fine.",'r-fly-yes']:!$r('r-pledge').checked?['Please promise to keep the secret first.','r-pledge']:0;
+$r('r-err').hidden=!bad;if(bad){$r('r-err').textContent=bad[0];$r(bad[1]).focus();return}
+const L=['Kaye-cation Airlines RSVP from '+who,{yes:"Count me in for Aruba!",maybe:"I'm hoping to make it to Aruba.",no:"Sadly, I can't make it to Aruba, but the secret is safe."}[a]];
+if(a==='yes')L.push('T-shirt size: '+val('size'));
+if(a!=='no')L.push('Flying from: '+{yes:'Austin',no:t('r-from')||'somewhere other than Austin',tbd:'not sure yet'}[fly]);
+if(t('r-msg'))L.push('Anything else: '+t('r-msg'));L.push('I promise to keep it a secret from Kaye.');
+$r('r-ty').textContent={yes:"We can't wait, "+who+'!',maybe:'Fingers crossed, '+who+'!',no:"We'll miss you, "+who+'.'}[a];
+const msg=L.join('\n');$r('r-reply').value=msg;$r('r-sms').href='sms:?&body='+encodeURIComponent(msg);$r('r-said').textContent='';show('r-out');$r('r-out').scrollIntoView({block:'start'})});
+$r('r-edit').onclick=()=>{show('r-f');$r('r-who').focus()};
+$r('r-copy').onclick=async()=>{try{await navigator.clipboard.writeText($r('r-reply').value);$r('r-said').textContent='Copied. Now paste it in a text to Ashlee.'}catch(e){$r('r-reply').focus();$r('r-reply').select();$r('r-said').textContent='Press and hold the selected text to copy it, then text it to Ashlee.'}};
+}
 const el=document.getElementById('count');
 const target=new Date(2027,9,9);
 function tick(){
@@ -405,14 +455,11 @@ tick();setInterval(tick,30000);
 function open(w){
 if(!started){$('site').append($('inside').content.cloneNode(true));started=true;start()}
 const y=document.querySelector('.bp dd.you');if(y)y.textContent=w+', you\'re invited!';
-const R='https://claude.ai/artifact/PnNrDTeuQrnzCPghiy94uh';
-const tag='#guest-'+w.normalize('NFD').replace(/[^A-Za-z \-]/g,'').trim().replace(/-/g,'--').replace(/ +/g,'-');
-for(const a of document.querySelectorAll('a[href^="'+R+'"]'))a.href=R+tag;
-$('gate').hidden=true;$('site').hidden=false;
+window.kcSetName&&window.kcSetName(w);$('gate').hidden=true;$('site').hidden=false;
 try{sessionStorage.setItem('kc-in',w)}catch(e){}
 const sw=$('swapname');if(sw)sw.onclick=()=>{try{sessionStorage.removeItem('kc-in')}catch(e){}$('who').value='';$('site').hidden=true;$('gate').hidden=false;scrollTo(0,0);$('who').focus()};
 }
-const CANON={'189p05834t1':'UmFjaGVsIE1jR2VlIEJlY2s=','1c16lcki2vh':'UmFjaGVsIE1jR2VlIEJlY2s='};
+const CANON={'pzfcqjk9e5':'TGEtU2hhbmRhIERhdmlz','189p05834t1':'UmFjaGVsIE1jR2VlIEJlY2s=','1c16lcki2vh':'UmFjaGVsIE1jR2VlIEJlY2s='};
 const canon=w=>{const x=words(w);for(const y of x.slice(1)){const c=CANON[H('c'+x[0]+y)];if(c)return atob(c)}return w};
 $('n').addEventListener('submit',e=>{e.preventDefault();let w=$('who').value.trim().replace(/\s+/g,' ');
 if(!/[a-z]/.test(w)||!/[A-Z]/.test(w))w=w.toLowerCase().replace(/(^|[\s-])[a-z]/g,c=>c.toUpperCase());
